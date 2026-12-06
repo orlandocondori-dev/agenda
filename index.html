@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  AGENDA PERSONAL - ARCHIVO 1 DE 3: index.html (la estructura)
+  Este archivo carga los otros dos:
+    estilos.css -> el aspecto
+    script.js   -> el comportamiento
+  Los tres archivos deben estar en la misma carpeta.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Hace que la página se vea bien en el móvil -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi agenda</title>
+
+<!-- Enlaza el archivo de estilos -->
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+<!-- Los "id" sirven para que el JavaScript encuentre cada elemento -->
+<div class="wrap">
+
+  <!-- Navegación entre días -->
+  <div class="nav">
+    <button id="prev" aria-label="Día anterior">‹</button>
+    <h1 id="title"></h1>   <!-- aquí el JS escribe la fecha -->
+    <button id="next" aria-label="Día siguiente">›</button>
+  </div>
+  <div class="sub"><a id="today" href="#">Ir a hoy</a></div>
+
+  <!-- Progreso del día -->
+  <div class="bar"><div id="fill"></div></div>
+  <div class="prog"><span id="count"></span><span id="pct"></span></div>
+
+  <!-- Formulario para añadir tarea -->
+  <div class="add">
+    <input type="text" id="new" placeholder="¿Qué vas a hacer?" maxlength="120">
+    <input type="time" id="newTime" aria-label="Hora">
+    <button id="addBtn" aria-label="Añadir">+</button>
+  </div>
+
+  <!-- Aquí el JS dibuja la lista de tareas -->
+  <div id="list"></div>
+
+  <!-- Botón que solo aparece en días pasados con tareas pendientes -->
+  <button class="link" id="move">Pasar pendientes a hoy</button>
+</div>
+
+<!-- Enlaza el archivo de JavaScript (va al final para que el HTML ya exista al ejecutarse) -->
+<script src="script.js"></script>
+</body>
+</html>

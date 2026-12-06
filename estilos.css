@@ -1,0 +1,96 @@
+/* ============================================
+   AGENDA PERSONAL - ARCHIVO 2 DE 3: estilos.css
+   Aquí está todo el aspecto: colores, tamaños y espacios.
+   ============================================ */
+
+/* Variables de color: se definen una vez y se usan con var(--nombre).
+   Si quieres cambiar el color principal, solo cambias --accent. */
+:root{
+  --bg:#faf8f4;        /* fondo de la página */
+  --card:#fff;         /* fondo de tarjetas y campos */
+  --text:#1f2937;      /* color del texto */
+  --muted:#6b7280;     /* texto secundario (gris) */
+  --line:#e7e2d9;      /* bordes */
+  --accent:#2f7d5b;    /* color principal (verde) */
+  --accent-t:#fff;     /* texto sobre el color principal */
+  --danger:#c0392b;    /* rojo al borrar */
+  box-sizing:border-box;
+  /* Deja espacio para la barra superior/inferior del móvil */
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Modo oscuro: si el móvil está en oscuro, se cambian los colores */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15181b;--card:#1f2327;--text:#e8eaed;--muted:#9aa0a6;
+    --line:#2e343a;--accent:#4cc28c;--accent-t:#0b1a13;--danger:#ff7b6b;
+  }
+}
+
+/* "*" = todos los elementos. border-box hace que el padding no agrande las cajas */
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* Contenedor central: máximo 560px de ancho, centrado */
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+
+/* Barra de arriba: flecha, fecha, flecha. flex = elementos en fila */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav button{
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer;
+}
+h1{font-size:20px;margin:0;text-align:center;text-transform:capitalize;flex:1}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 12px}
+.sub a{color:var(--accent)}
+
+/* Barra de progreso: una caja gris con otra verde dentro cuyo ancho cambia */
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:6px 0 14px}
+
+/* Fila para añadir tareas: texto + hora + botón "+" */
+.add{display:flex;gap:8px;margin-bottom:14px}
+.add input[type=text]{flex:1;min-width:0}  /* el texto ocupa el espacio sobrante */
+input{
+  background:var(--card);border:1px solid var(--line);color:var(--text);
+  border-radius:10px;padding:11px;font-size:16px;
+}
+.add button{
+  background:var(--accent);color:var(--accent-t);border:0;
+  border-radius:10px;padding:0 16px;font-size:20px;cursor:pointer;
+}
+
+/* Cada tarea es una "tarjeta" en fila: círculo, texto, botón borrar */
+.item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:12px;margin-bottom:8px;
+}
+/* El círculo para marcar como hecha */
+.chk{
+  width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--muted);background:none;flex:none;
+  cursor:pointer;color:var(--accent-t);font-size:15px;line-height:1;padding:0;
+}
+/* Cuando la tarea tiene la clase "done": círculo verde y texto tachado */
+.done .chk{background:var(--accent);border-color:var(--accent)}
+.txt{flex:1;word-break:break-word}
+.done .txt{text-decoration:line-through;color:var(--muted)}
+.time{font-size:12px;color:var(--muted);display:block}
+.del{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer;padding:4px 8px}
+.del:hover{color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+
+/* Botón "Pasar pendientes a hoy": empieza oculto y el JS lo muestra cuando hace falta */
+.link{
+  display:none;margin:10px auto;background:none;border:1px dashed var(--line);
+  color:var(--muted);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;
+}
